@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SATELLI, TATHVAVITH — BIO</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --panel: #0f0f0f;
+    --border: #2a2a2a;
+    --orange: #ff6600;
+    --amber: #ffaa00;
+    --green: #00cc44;
+    --red: #ff3333;
+    --blue: #3399ff;
+    --cyan: #00cccc;
+    --white: #e8e8e8;
+    --muted: #666;
+    --dim: #444;
+    --header-bg: #ff6600;
+    --header-fg: #000;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 100vh;
+    cursor: default;
+  }
+
+  /* TOP STATUS BAR */
+  #top-bar {
+    background: var(--orange);
+    color: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.05em;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  #top-bar .left { display: flex; gap: 20px; }
+  #top-bar .right { display: flex; gap: 20px; align-items: center; }
+
+  #clock {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  /* FUNCTION KEY NAV */
+  #fn-bar {
+    background: #111;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0;
+    padding: 2px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 26px;
+    z-index: 99;
+  }
+
+  #fn-bar::-webkit-scrollbar { display: none; }
+
+  .fn-key {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .fn-key:hover { background: #1a1a1a; }
+  .fn-key:first-child { border-left: 1px solid var(--border); }
+
+  .fn-num {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 10px;
+    min-width: 16px;
+  }
+
+  .fn-label {
+    color: #aaa;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* MAIN LAYOUT */
+  #main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: auto;
+    gap: 1px;
+    background: var(--border);
+    min-height: calc(100vh - 52px);
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  /* CONTENT AREA */
+  #content {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  /* PANELS */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+  }
+
+  .panel-header {
+    background: #1a1a1a;
+    border-bottom: 1px solid var(--border);
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel-title {
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .panel-tag {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .panel-body {
+    padding: 10px;
+  }
+
+  /* IDENTITY PANEL */
+  #identity {
+    padding: 0;
+  }
+
+  .id-header {
+    background: #111;
+    border-bottom: 2px solid var(--orange);
+    padding: 12px 10px 10px;
+  }
+
+  .id-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .id-name span {
+    color: var(--orange);
+  }
+
+  .id-title {
+    color: var(--amber);
+    font-size: 10px;
+    margin-top: 4px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .id-meta {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .id-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+
+  .id-row .key { color: var(--muted); }
+  .id-row .val { color: var(--cyan); }
+  .id-row .val.green { color: var(--green); }
+  .id-row .val.amber { color: var(--amber); }
+
+  /* STAT BOXES */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin-top: 1px;
+  }
+
+  .stat-box {
+    background: var(--panel);
+    padding: 8px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--amber);
+    display: block;
+  }
+
+  .stat-lbl {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* CONTACT PANEL */
+  .contact-row {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .contact-icon {
+    color: var(--orange);
+    min-width: 14px;
+    font-style: normal;
+  }
+
+  .contact-val {
+    color: var(--cyan);
+    word-break: break-all;
+  }
+
+  /* SKILLS PANEL */
+  .skill-category {
+    margin-bottom: 10px;
+  }
+
+  .skill-cat-title {
+    color: var(--amber);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid #1e1e1e;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .skill-tag {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #aaa;
+    font-size: 9px;
+    padding: 2px 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .skill-tag.hot {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+
+  /* CERTIFICATIONS */
+  .cert-row {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin-bottom: 5px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .cert-dot {
+    color: var(--orange);
+    min-width: 8px;
+    margin-top: 1px;
+  }
+
+  .cert-text { color: #bbb; }
+  .cert-issuer { color: var(--muted); font-size: 9px; }
+
+  /* SECTION HEADERS (content area) */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    background: #111;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-cmd {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EXPERIENCE CARDS */
+  .exp-card {
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+  }
+
+  .exp-card:last-child { border-bottom: none; }
+
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+  }
+
+  .exp-role {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .exp-date {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+    margin-left: 10px;
+  }
+
+  .exp-org {
+    color: var(--cyan);
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .exp-bullets li {
+    display: flex;
+    gap: 6px;
+    font-size: 10.5px;
+    color: #bbb;
+    line-height: 1.5;
+  }
+
+  .exp-bullets li::before {
+    content: "›";
+    color: var(--orange);
+    min-width: 10px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  /* PROJECT CARDS */
+  .proj-card {
+    border: 1px solid var(--border);
+    margin: 10px;
+    background: #0d0d0d;
+  }
+
+  .proj-card:last-child { margin-bottom: 10px; }
+
+  .proj-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    background: #131313;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proj-ticker {
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .proj-status {
+    font-size: 9px;
+    padding: 2px 6px;
+    border: 1px solid;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .proj-status.active {
+    color: var(--green);
+    border-color: var(--green);
+  }
+
+  .proj-status.completed {
+    color: var(--muted);
+    border-color: var(--dim);
+  }
+
+  .proj-name {
+    color: var(--white);
+    font-size: 11px;
+    padding: 6px 10px 4px;
+    font-weight: 500;
+  }
+
+  .proj-body {
+    padding: 0 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .proj-body li {
+    display: flex;
+    gap: 6px;
+    font-size: 10px;
+    color: #aaa;
+    line-height: 1.5;
+    list-style: none;
+  }
+
+  .proj-body li::before {
+    content: "–";
+    color: var(--orange);
+    min-width: 8px;
+  }
+
+  /* ACHIEVEMENTS */
+  .ach-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+  }
+
+  .ach-table thead tr {
+    background: #151515;
+    border-bottom: 1px solid var(--orange);
+  }
+
+  .ach-table th {
+    padding: 5px 10px;
+    text-align: left;
+    color: var(--orange);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  .ach-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #1a1a1a;
+    vertical-align: top;
+    color: #ccc;
+  }
+
+  .ach-table tr:hover td { background: #131313; }
+
+  .ach-award { color: var(--amber); font-weight: 500; }
+  .ach-rank { color: var(--green); font-weight: 600; }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    padding: 0;
+  }
+
+  .edu-card {
+    background: var(--panel);
+    padding: 12px;
+  }
+
+  .edu-inst {
+    color: var(--amber);
+    font-weight: 600;
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+
+  .edu-degree {
+    color: var(--white);
+    font-size: 11px;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .edu-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .edu-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+
+  .edu-meta-row .k { color: var(--muted); }
+  .edu-meta-row .v { color: var(--cyan); }
+  .edu-meta-row .v.grade { color: var(--green); }
+
+  /* TICKER TAPE */
+  #ticker-wrap {
+    background: #000;
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+    padding: 4px 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+  }
+
+  #ticker-track {
+    display: flex;
+    gap: 0;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .tick-item {
+    display: inline-flex;
+    gap: 6px;
+    padding: 0 20px;
+    border-right: 1px solid #222;
+    font-size: 10px;
+  }
+
+  .tick-sym { color: var(--amber); font-weight: 600; }
+  .tick-val { color: var(--white); }
+  .tick-chg { font-size: 9px; }
+  .tick-chg.up { color: var(--green); }
+  .tick-chg.dn { color: var(--red); }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* CURSOR BLINK */
+  .blink {
+    animation: blink 1.2s step-end infinite;
+    color: var(--orange);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #333; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+  /* FADE IN */
+  .panel, .exp-card, .proj-card, .edu-card {
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    #main { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* POSITIONS OF RESPONSIBILITY */
+  .por-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 7px 12px;
+    border-bottom: 1px solid #151515;
+  }
+
+  .por-row:last-child { border-bottom: none; }
+
+  .por-badge {
+    background: #1a1a1a;
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-size: 8px;
+    padding: 2px 5px;
+    white-space: nowrap;
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .por-text {
+    font-size: 10.5px;
+    color: #bbb;
+    line-height: 1.5;
+  }
+
+  .por-org {
+    color: var(--cyan);
+    font-size: 9px;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div id="top-bar">
+  <div class="left">
+    <span>BLOOMBERG PROFESSIONAL</span>
+    <span>EQUITY / RESUME</span>
+    <span>SATELLI, TATHVAVITH &lt;BIO&gt;</span>
+  </div>
+  <div class="right">
+    <span>MUM</span>
+    <span>NSE ▲ 0.43%</span>
+    <span>USD/INR 83.47</span>
+    <span id="clock">--:--:--</span>
+    <span class="blink">█</span>
+  </div>
+</div>
+
+<nav id="fn-bar">
+  <a class="fn-key" href="#section-exp"><span class="fn-num">F1</span><span class="fn-label">Experience</span></a>
+  <a class="fn-key" href="#section-proj"><span class="fn-num">F2</span><span class="fn-label">Projects</span></a>
+  <a class="fn-key" href="#section-edu"><span class="fn-num">F3</span><span class="fn-label">Education</span></a>
+  <a class="fn-key" href="#section-ach"><span class="fn-num">F4</span><span class="fn-label">Achievements</span></a>
+  <a class="fn-key" href="#section-por"><span class="fn-num">F5</span><span class="fn-label">Leadership</span></a>
+  <a class="fn-key" href="#section-cert"><span class="fn-num">F6</span><span class="fn-label">Certifications</span></a>
+</nav>
+
+<div id="main">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+
+    <div class="panel" id="identity">
+      <div class="id-header">
+        <div class="id-name">SATELLI,<br><span>TATHVAVITH</span></div>
+        <div class="id-title">Junior Financial Analyst · Alt. Investments</div>
+      </div>
+      <div class="id-meta">
+        <div class="id-row"><span class="key">BASE</span><span class="val">Mumbai, India</span></div>
+        <div class="id-row"><span class="key">STATUS</span><span class="val green">ACTIVE</span></div>
+        <div class="id-row"><span class="key">FOCUS</span><span class="val amber">Alt. Investments</span></div>
+        <div class="id-row"><span class="key">CGPA</span><span class="val green">8.64 / 10</span></div>
+      </div>
+
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Contact</span>
+        <span class="panel-tag">REACH</span>
+      </div>
+      <div class="panel-body">
+        <div class="contact-row">
+          <i class="contact-icon">@</i>
+          <span class="contact-val">tathxxxxxxx@icloud.com</a></span>
+        </div>
+        <div class="contact-row">
+          <i class="contact-icon">#</i>
+          <span class="contact-val">+91 6300xxxxxx</span>
+        </div>
+        <div class="contact-row">
+          <i class="contact-icon">↗</i>
+          <span class="contact-val">linkedin.com/in/Tathvavith</span>
+        </div>
+        <div class="contact-row">
+          <i class="contact-icon">◎</i>
+          <span class="contact-val">Mumbai, India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Skills Matrix</span>
+        <span class="panel-tag">COMP</span>
+      </div>
+      <div class="panel-body">
+        <div class="skill-category">
+          <div class="skill-cat-title">Finance & Quant</div>
+          <div class="skill-tags">
+            <span class="skill-tag hot">Heston-Bates</span>
+            <span class="skill-tag hot">DCF / M&A</span>
+            <span class="skill-tag hot">Options Theory</span>
+            <span class="skill-tag">Bloomberg</span>
+            <span class="skill-tag">Alt. Investments</span>
+            <span class="skill-tag">Market Research</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Technical</div>
+          <div class="skill-tags">
+            <span class="skill-tag hot">Python</span>
+            <span class="skill-tag hot">Excel (Advanced)</span>
+            <span class="skill-tag">Logistic Regression</span>
+            <span class="skill-tag">Statistical Modelling</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Professional</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Stakeholder Mgmt</span>
+            <span class="skill-tag">Presentation</span>
+            <span class="skill-tag">Analytical Thinking</span>
+            <span class="skill-tag">Digital Business</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="section-cert">
+      <div class="panel-header">
+        <span class="panel-title">Certifications</span>
+        <span class="panel-tag">F6</span>
+      </div>
+      <div class="panel-body">
+        <div class="cert-row">
+          <span class="cert-dot">◆</span>
+          <div>
+            <div class="cert-text">Bloomberg Market Concepts (BMC)</div>
+            <div class="cert-issuer">Bloomberg · Finance & Markets</div>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-dot">◆</span>
+          <div>
+            <div class="cert-text">Bloomberg Finance Fundamentals</div>
+            <div class="cert-issuer">Bloomberg</div>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-dot">◆</span>
+          <div>
+            <div class="cert-text">NSE Financial Markets Management</div>
+            <div class="cert-issuer">NSE · Rank 1 in School</div>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-dot">◆</span>
+          <div>
+            <div class="cert-text">J.P. Morgan Investment Banking Simulation</div>
+            <div class="cert-issuer">J.P. Morgan · IB & Risk</div>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-dot">◆</span>
+          <div>
+            <div class="cert-text">Goldman Sachs Risk Management + Operations</div>
+            <div class="cert-issuer">Goldman Sachs</div>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-dot">◆</span>
+          <div>
+            <div class="cert-text">McKinsey Forward Learning Program</div>
+            <div class="cert-issuer">McKinsey & Co. · Strategy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- CONTENT AREA -->
+  <main id="content">
+
+    <!-- EXPERIENCE -->
+    <section class="panel" id="section-exp">
+      <div class="section-header">
+        <span class="section-cmd">F1 — EXP</span>
+        <span class="section-desc">Internships & Work Experience</span>
+        <div class="section-line"></div>
+        <span class="section-cmd" style="color:var(--muted);font-size:9px">2 RESULTS</span>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Junior Financial Analyst</div>
+            <div class="exp-org">The Finance Club, NMIMS ASMSOC · Research & Analytics Wing</div>
+          </div>
+          <span class="exp-date">Oct 2025 – Present</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Co-authored M&A teardown on the Zomato-Blinkit acquisition (₹4,447 Cr all-stock deal); evaluated unit economics, deal synergies, valuation multiples, and integration rationale — published to club's research repository</li>
+          <li>Built a Pre-IPO 3 Scenario DCF model(Base 2020) on Zomato as part of a Counterfactual Analysis</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Insurance Operations Intern</div>
+            <div class="exp-org">Ethika Insurance Broking Pvt. Ltd.</div>
+          </div>
+          <span class="exp-date">Apr – May 2024</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Processed and tracked 25+ insurance claims using Excel and Ethika's proprietary portal; improved documentation accuracy and turnaround visibility across client portfolios</li>
+          <li>Coordinated with 3+ internal stakeholder teams to streamline claim status reporting, supporting Ethika's technology-driven employee benefits model</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="panel" id="section-proj">
+      <div class="section-header">
+        <span class="section-cmd">F2 — PROJ</span>
+        <span class="section-desc">Research & Quantitative Projects</span>
+        <div class="section-line"></div>
+        <span class="section-cmd" style="color:var(--muted);font-size:9px">2 RESULTS</span>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-header">
+          <span class="proj-ticker">HESTON-BATES / NSE</span>
+          <span class="proj-status active">● Active</span>
+        </div>
+        <div class="proj-name">Hybrid Heston-Bates Option Pricing Model for CAGR Optimisation — Indian Equity Markets</div>
+        <ul class="proj-body">
+          <li>Building a hybrid stochastic volatility model combining the Heston (stochastic vol) and Bates (jump-diffusion) frameworks to price options on NSE/BSE indices; targeting strategies that maximise long-run CAGR</li>
+          <li>Incorporating India-specific parameters: volatility clustering, liquidity constraints, and event-driven price jumps; calibrating against historical NSE Bhavcopy options chain data with ±25 delta range and multi-expiry vol surface construction</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-header">
+          <span class="proj-ticker">UPI / BEHAVIOURAL</span>
+          <span class="proj-status completed">◼ Completed</span>
+        </div>
+        <div class="proj-name">Frictionless Money, Faster Choices: UPI's Effects on Impulsivity and Spending Behaviour</div>
+        <ul class="proj-body">
+          <li>Designed empirical study across 100+ respondents; identified statistically significant 70% increase in impulse spending associated with UPI adoption — with implications for behavioural finance and consumer risk</li>
+          <li>Built binary logistic regression classifier to predict impulse purchases; achieved ~82% accuracy (AUC = 81.8%), demonstrating quantitative modelling capability applicable to alternative investment and risk analysis</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="panel" id="section-edu">
+      <div class="section-header">
+        <span class="section-cmd">F3 — EDU</span>
+        <span class="section-desc">Academic Background</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-inst">IIM Bangalore</div>
+          <div class="edu-degree">BBA — Digital Business & Entrepreneurship</div>
+          <div class="edu-meta">
+            <div class="edu-meta-row"><span class="k">Period</span><span class="v">2025 – 2028</span></div>
+            <div class="edu-meta-row"><span class="k">Status</span><span class="v grade">Ongoing</span></div>
+            <div class="edu-meta-row"><span class="k">Type</span><span class="v">Full-time</span></div>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-inst">NMIMS ASMSOC, Mumbai</div>
+          <div class="edu-degree">B.Sc. Finance</div>
+          <div class="edu-meta">
+            <div class="edu-meta-row"><span class="k">Period</span><span class="v">2025 – 2029</span></div>
+            <div class="edu-meta-row"><span class="k">CGPA</span><span class="v grade">8.64 / 10</span></div>
+            <div class="edu-meta-row"><span class="k">Status</span><span class="v grade">Ongoing</span></div>
+          </div>
+        </div>
+        <div class="edu-card" style="grid-column: 1 / -1; border-top: 1px solid var(--border);">
+          <div class="edu-inst">Delhi Public School, Nacharam</div>
+          <div class="edu-degree">Class XII — Science + Commerce</div>
+          <div class="edu-meta" style="flex-direction: row; gap: 24px;">
+            <div class="edu-meta-row"><span class="k">Batch&nbsp;</span><span class="v">2024 – 25</span></div>
+            <div class="edu-meta-row"><span class="k">Score&nbsp;</span><span class="v grade">95%</span></div>
+            <div class="edu-meta-row"><span class="k">Award&nbsp;</span><span class="v">Merit + Academic Excellence</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="panel" id="section-ach">
+      <div class="section-header">
+        <span class="section-cmd">F4 — ACH</span>
+        <span class="section-desc">Academic Achievements & Recognitions</span>
+        <div class="section-line"></div>
+      </div>
+      <table class="ach-table">
+        <thead>
+          <tr>
+            <th>Award</th>
+            <th>Rank / Result</th>
+            <th>Body</th>
+            <th>Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ach-award">Zonal Gold Medal of Distinction</span></td>
+            <td><span class="ach-rank">National Recognition</span></td>
+            <td>International Commerce Olympiad</td>
+            <td>2024, 2025</td>
+          </tr>
+          <tr>
+            <td><span class="ach-award">Shri Ram Finance Olympiad</span></td>
+            <td><span class="ach-rank">All India Rank #11</span></td>
+            <td>Vittshala, SRCC</td>
+            <td>2024</td>
+          </tr>
+          <tr>
+            <td><span class="ach-award">NSE Financial Markets Management</span></td>
+            <td><span class="ach-rank">Rank 1 in School</span></td>
+            <td>NSE</td>
+            <td>2024</td>
+          </tr>
+          <tr>
+            <td><span class="ach-award">Class XII Board</span></td>
+            <td><span class="ach-rank">95% — Merit Award</span></td>
+            <td>DPS Nacharam / CBSE</td>
+            <td>2025</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- POSITIONS OF RESPONSIBILITY -->
+    <section class="panel" id="section-por">
+      <div class="section-header">
+        <span class="section-cmd">F5 — POR</span>
+        <span class="section-desc">Positions of Responsibility & Leadership</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="por-row">
+        <span class="por-badge">President</span>
+        <div>
+          <div class="por-text">Student President — School Enterprise Challenge</div>
+          <div class="por-org">Teach A Man To Fish (UK) · Led school-level entrepreneurship programme focused on building real-world business solutions</div>
+        </div>
+      </div>
+      <div class="por-row">
+        <span class="por-badge">Vice-Chair</span>
+        <div>
+          <div class="por-text">Vice-Chairperson — Futuristic Crisis Committee</div>
+          <div class="por-org">International Interfirm Business Meet 2024 · Chaired cross-institutional committee on global business crises</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TICKER TAPE -->
+<div id="ticker-wrap">
+  <div id="ticker-track">
+    <span class="tick-item"><span class="tick-sym">ZOMATO</span><span class="tick-val">206.40</span><span class="tick-chg up">▲ 1.23%</span></span>
+    <span class="tick-item"><span class="tick-sym">NIFTY50</span><span class="tick-val">22,514</span><span class="tick-chg up">▲ 0.43%</span></span>
+    <span class="tick-item"><span class="tick-sym">SENSEX</span><span class="tick-val">74,119</span><span class="tick-chg up">▲ 0.38%</span></span>
+    <span class="tick-item"><span class="tick-sym">USD/INR</span><span class="tick-val">83.47</span><span class="tick-chg dn">▼ 0.05%</span></span>
+    <span class="tick-item"><span class="tick-sym">INDIA VIX</span><span class="tick-val">14.82</span><span class="tick-chg dn">▼ 2.10%</span></span>
+    <span class="tick-item"><span class="tick-sym">NIFTYBANK</span><span class="tick-val">48,220</span><span class="tick-chg up">▲ 0.61%</span></span>
+    <span class="tick-item"><span class="tick-sym">BRENT</span><span class="tick-val">$82.14</span><span class="tick-chg dn">▼ 0.18%</span></span>
+    <span class="tick-item"><span class="tick-sym">GOLD</span><span class="tick-val">$2,184</span><span class="tick-chg up">▲ 0.29%</span></span>
+    <span class="tick-item"><span class="tick-sym">RELIANCE</span><span class="tick-val">2,891</span><span class="tick-chg dn">▼ 0.42%</span></span>
+    <span class="tick-item"><span class="tick-sym">HDFCBANK</span><span class="tick-val">1,624</span><span class="tick-chg up">▲ 0.77%</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="tick-item"><span class="tick-sym">ZOMATO</span><span class="tick-val">206.40</span><span class="tick-chg up">▲ 1.23%</span></span>
+    <span class="tick-item"><span class="tick-sym">NIFTY50</span><span class="tick-val">22,514</span><span class="tick-chg up">▲ 0.43%</span></span>
+    <span class="tick-item"><span class="tick-sym">SENSEX</span><span class="tick-val">74,119</span><span class="tick-chg up">▲ 0.38%</span></span>
+    <span class="tick-item"><span class="tick-sym">USD/INR</span><span class="tick-val">83.47</span><span class="tick-chg dn">▼ 0.05%</span></span>
+    <span class="tick-item"><span class="tick-sym">INDIA VIX</span><span class="tick-val">14.82</span><span class="tick-chg dn">▼ 2.10%</span></span>
+    <span class="tick-item"><span class="tick-sym">NIFTYBANK</span><span class="tick-val">48,220</span><span class="tick-chg up">▲ 0.61%</span></span>
+    <span class="tick-item"><span class="tick-sym">BRENT</span><span class="tick-val">$82.14</span><span class="tick-chg dn">▼ 0.18%</span></span>
+    <span class="tick-item"><span class="tick-sym">GOLD</span><span class="tick-val">$2,184</span><span class="tick-chg up">▲ 0.29%</span></span>
+    <span class="tick-item"><span class="tick-sym">RELIANCE</span><span class="tick-val">2,891</span><span class="tick-chg dn">▼ 0.42%</span></span>
+    <span class="tick-item"><span class="tick-sym">HDFCBANK</span><span class="tick-val">1,624</span><span class="tick-chg up">▲ 0.77%</span></span>
+  </div>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  document.getElementById('clock').textContent = `${h}:${m}:${s} IST`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+document.querySelectorAll('.fn-key').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
